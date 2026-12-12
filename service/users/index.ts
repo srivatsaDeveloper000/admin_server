@@ -56,20 +56,41 @@ export const add_user_service = async (payload: AddUserPayload) => {
 };
 
 // for deleting the user
-export const delete_user_service = async (id : string) => {
+export const delete_user_service = async (id: string) => {
     try {
         await connection();
         await userModel.findByIdAndDelete(id);
         return {
-            type :"Success",
-            message :"User deleted successfully...!!!",
-            componentData :null
+            type: "Success",
+            message: "User deleted successfully...!!!",
+            componentData: null
         }
-    }catch(error : unknown){
+    } catch (error: unknown) {
         return {
-            type :"error",
-            message : error instanceof Error ? error.message :"Server error",
-            componentData :null
+            type: "error",
+            message: error instanceof Error ? error.message : "Server error",
+            componentData: null
+        }
+    }
+};
+
+//  for updating the user details
+export const update_user_service = async (id: string, payload: AddUserPayload) => {
+    try {
+        await connection();
+        const updated_user = await userModel.findByIdAndUpdate(id , payload, { new: true });
+        return {
+            type: "Success",
+            message: "User updated successfully...!!!",
+            componentData: {
+                updated_user
+            }
+        }
+    } catch (error : unknown) {
+        return {
+            type: "error",
+            message: error instanceof Error ? error.message : "Server error",
+            componentData: null
         }
     }
 }
