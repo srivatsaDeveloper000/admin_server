@@ -1,7 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import { component_master_controller, component_master_data_controller, delete_component_controller } from "../controllers/componentMasterController.ts";
-import { add_users_controller, delete_user_controller, get_users_controller } from "../controllers/usersController.ts";
+import { add_users_controller, delete_user_controller, get_users_controller, update_user_controller } from "../controllers/usersController.ts";
 import { dashboard_details_controller } from "../controllers/dashboardController.ts";
 import multer from "multer";
 import { file_upload_controller } from "../controllers/fileUploadController.ts";
@@ -17,12 +17,13 @@ const {
     delete_component_route,
     Route_error_message,
     upload_file_route,
-    delete_user_route
+    delete_user_route,
+    update_user_route
 } = process.env;
 
-if (!component_master_data_route || !create_component_route || !dashboard_details_route || !get_users_data_route || !create_user_route || !delete_component_route || !upload_file_route ||!delete_user_route)  {
+if (!component_master_data_route || !create_component_route || !dashboard_details_route || !get_users_data_route || !create_user_route || !delete_component_route || !upload_file_route ||!delete_user_route || !update_user_route)   {
     throw new Error(Route_error_message);
-}
+};
 
 const upload = multer({
     storage : multer.memoryStorage()
@@ -43,5 +44,6 @@ Routes.get(dashboard_details_route, dashboard_details_controller);
 Routes.get(get_users_data_route, get_users_controller);
 Routes.post(create_user_route, add_users_controller);
 Routes.delete(delete_user_route, delete_user_controller);
+Routes.patch(update_user_route, update_user_controller);
 
 export default Routes;
