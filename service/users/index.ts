@@ -1,4 +1,5 @@
 import { connection } from "../../lib/db_connection.ts";
+import { sendEmail } from "../../lib/sendEmail.ts";
 import { userModel } from "../../model/addUser.model.ts";
 import { AddUserPayload } from "../../types/users.types.ts";
 
@@ -39,9 +40,16 @@ export const add_user_service = async (payload: AddUserPayload) => {
             new_user = await userModel.insertMany(payload.users);
         }
 
+        const fromEmail = "user-b838a365-93c0-4c7d-83fd-1baa495b213b@sandbox.zazamail.link";
+        const recipients = payload.type === "single"
+            ? [payload.email]
+            : payload.users.map(user => user.email);
+        const results = await Promise.all(recipients.map(email => sendEmail(email, fromEmail)));
+        const emailSent = results.every(Boolean);
+
         return {
             type: "Success",
-            message: "User created successfully...!!!",
+            message: emailSent ? "User created successfully...!!!" : "User created but email not sent",
             componentData: {
                 new_user
             }
